@@ -14,9 +14,18 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-change-me')
 
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if h.strip()]
+ALLOWED_HOSTS = [
+    'streetwear-shop-main.layero.app',
+    'streetwear-shop.layero.app',
+    '127.0.0.1',
+    'localhost',
+    '*',
+]
 
-CSRF_TRUSTED_ORIGINS = [f'https://{h}' for h in ALLOWED_HOSTS if h and '*' not in h]
+CSRF_TRUSTED_ORIGINS = [
+    'https://streetwear-shop-main.layero.app',
+    'https://streetwear-shop.layero.app',
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
