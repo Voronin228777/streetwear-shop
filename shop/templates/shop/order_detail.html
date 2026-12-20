@@ -1,0 +1,43 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Заказ #{{ order.pk }}{% endblock %}
+
+{% block content %}
+    <h1>Заказ #{{ order.pk }}</h1>
+    <p><strong>Покупатель:</strong> {{ order.customer.username }}</p>
+    <p><strong>Текущий пользователь:</strong> {{ request.user.username }}</p>
+    <p><strong>Товар:</strong> {{ order.product.title }}</p>
+    <p><strong>Количество:</strong> {{ order.quantity }}</p>
+    <p><strong>Сумма:</strong> {{ order.total }} ₽</p>
+    <p><strong>Статус:</strong> {{ order.get_status_display }}</p>
+    <p><strong>Дата:</strong> {{ order.created_at }}</p>
+
+    {% if is_owner %}
+        <h2>Поделиться заказом</h2>
+        <form method="post" action="{% url 'shop:order_share' order.pk %}" class="review-form">
+            {% csrf_token %}
+            <p>
+                <label for="username">Имя пользователя:</label>
+                <input type="text" name="username" id="username" placeholder="ivan">
+            </p>
+            <button type="submit">Поделиться</button>
+        </form>
+    {% endif %}
+
+    <h2>Доступ к заказу</h2>
+    <ul>
+        {% for access in accesses %}
+            <li>
+                {{ access.user.username }}
+                {% if is_owner %}
+                    — <a href="{% url 'shop:order_revoke' order.pk access.pk %}">Отозвать</a>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>Доступ никому не выдан.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'shop:my_orders' %}">Мои заказы</a></p>
+    <p><a href="{% url 'shop:index' %}">На главную</a></p>
+{% endblock %}

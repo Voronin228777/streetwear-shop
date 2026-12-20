@@ -1,0 +1,57 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Главная — Streetwear Shop{% endblock %}
+
+{% block content %}
+    <h2>Категории</h2>
+    <ul class="categories">
+        <li><a href="{% url 'shop:index' %}">Все</a></li>
+        {% for category in categories %}
+            <li>
+                <a href="{% url 'shop:index' %}?category={{ category.id }}{% if q %}&q={{ q }}{% endif %}">{{ category.name }}</a>
+            </li>
+        {% empty %}
+            <li>Категорий пока нет</li>
+        {% endfor %}
+    </ul>
+
+    <form method="get" class="search-form">
+        <input type="text" name="q" value="{{ q }}" placeholder="Поиск по названию...">
+        {% if selected_category %}
+            <input type="hidden" name="category" value="{{ selected_category }}">
+        {% endif %}
+        <select name="sort">
+            <option value="">Сортировка</option>
+            <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Цена ↑</option>
+            <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Цена ↓</option>
+        </select>
+        <button type="submit">Найти</button>
+    </form>
+
+    <h2>Опубликованные товары</h2>
+    <div class="products">
+        {% for product in products %}
+            <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.title }}" class="product-image">
+                {% else %}
+                    <div class="product-thumb">{{ product.title|first }}</div>
+                {% endif %}
+                <div class="product-body">
+                    <h3>
+                        <a href="{% url 'shop:product_detail' product.pk %}">{{ product.title }}</a>
+                    </h3>
+                    <p class="meta">
+                        {{ product.category.name }}
+                        {% if product.size %} · Размер {{ product.size }}{% endif %}
+                    </p>
+                    <p class="price">{{ product.price }} ₽</p>
+                    <a href="{% url 'shop:product_detail' product.pk %}" class="btn btn-secondary">Подробнее</a>
+                    <a href="{% url 'shop:cart_add' product.pk %}" class="btn">В корзину</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>Товаров не найдено.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

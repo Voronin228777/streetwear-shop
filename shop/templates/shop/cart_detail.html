@@ -1,0 +1,50 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+    <h1>Корзина</h1>
+
+    {% if cart %}
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Количество</th>
+                    <th>Цена</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                    <tr>
+                        <td>{{ item.product.title }}</td>
+                        <td>
+                            <form method="post" action="{% url 'shop:cart_update' item.product.pk %}" class="qty-form">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="99">
+                                <button type="submit" class="qty-btn">OK</button>
+                            </form>
+                        </td>
+                        <td>{{ item.price }} ₽</td>
+                        <td>{{ item.total }} ₽</td>
+                        <td>
+                            <a href="{% url 'shop:cart_remove' item.product.pk %}" class="btn">Удалить</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <p class="cart-total"><strong>Итого: {{ cart.get_total_price }} ₽</strong></p>
+
+        <form method="post" action="{% url 'shop:order_create' %}">
+            {% csrf_token %}
+            <button type="submit">Оформить заказ</button>
+        </form>
+    {% else %}
+        <p>Корзина пуста.</p>
+        <p><a href="{% url 'shop:index' %}">На главную</a></p>
+    {% endif %}
+{% endblock %}

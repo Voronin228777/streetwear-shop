@@ -1,0 +1,56 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ product.title }}{% endblock %}
+
+{% block content %}
+    <div class="detail">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.title }}" class="detail-image">
+        {% endif %}
+
+        <div class="detail-info">
+            <h1>{{ product.title }}</h1>
+            <p><strong>Категория:</strong> {{ product.category.name }}</p>
+            <p><strong>Автор:</strong> {{ product.author.username }}</p>
+            <p><strong>Цена:</strong> {{ product.price }} ₽</p>
+            <p><strong>Размер:</strong> {{ product.size }}</p>
+            <p><strong>Статус:</strong>
+                {% if product.is_published %}Опубликовано{% else %}Не опубликовано{% endif %}
+            </p>
+            <p><strong>Описание:</strong> {{ product.description }}</p>
+            <p><strong>Дата создания:</strong> {{ product.created_at }}</p>
+
+            <p>
+                <a href="{% url 'shop:cart_add' product.pk %}" class="btn">В корзину</a>
+            </p>
+        </div>
+    </div>
+
+    <h2>Отзывы</h2>
+    <ul>
+        {% for review in product.reviews.all %}
+            <li>
+                <strong>{{ review.author.username }}</strong> — оценка {{ review.rating }}/5
+                <p>{{ review.text }}</p>
+            </li>
+        {% empty %}
+            <li>Отзывов пока нет.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'shop:add_review' product.pk %}">Оставить отзыв</a></p>
+
+    <h2>Заказы этого товара</h2>
+    <ul>
+        {% for order in orders %}
+            <li>
+                <strong>{{ order.customer.username }}</strong> — {{ order.quantity }} шт.
+                (статус: {{ order.get_status_display }}, {{ order.created_at }})
+            </li>
+        {% empty %}
+            <li>Заказов пока нет.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'shop:index' %}">На главную</a></p>
+{% endblock %}

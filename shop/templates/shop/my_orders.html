@@ -1,0 +1,40 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Мои заказы{% endblock %}
+
+{% block content %}
+    <h1>Мои заказы</h1>
+
+    {% if orders %}
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Товар</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th>Статус</th>
+                    <th>Дата</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.pk }}</td>
+                        <td>{{ order.product.title }}</td>
+                        <td>{{ order.quantity }}</td>
+                        <td>{{ order.total }} ₽</td>
+                        <td>{{ order.get_status_display }}</td>
+                        <td>{{ order.created_at }}</td>
+                        <td><a href="{% url 'shop:order_detail' order.pk %}" class="btn">Открыть</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>У вас пока нет заказов.</p>
+    {% endif %}
+
+    <p><a href="{% url 'shop:index' %}">На главную</a></p>
+{% endblock %}

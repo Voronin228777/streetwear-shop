@@ -1,0 +1,16 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Оформить заказ — {{ product.title }}{% endblock %}
+
+{% block content %}
+    <h1>Оформить заказ на «{{ product.title }}»</h1>
+    <p><strong>Цена за штуку:</strong> {{ product.price }} ₽</p>
+
+    <form method="post" class="review-form" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Заказать</button>
+    </form>
+
+    <p><a href="{% url 'shop:product_detail' product.pk %}">Назад к товару</a></p>
+{% endblock %}
