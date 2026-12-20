@@ -79,7 +79,7 @@ WSGI_APPLICATION = 'streetwear_project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': '/tmp/db.sqlite3',
     }
 }
 
@@ -117,8 +117,3 @@ AXES_FAILURE_LIMIT = 3
 AXES_COOLOFF_TIME = 0.1667
 AXES_LOCKOUT_TEMPLATE = 'accounts/lockout.html'
 AXES_LOCKOUT_PARAMETERS = [['username', 'ip_address']]
-from django.core.management import call_command
-try:
-    call_command('migrate', verbosity=0)
-except Exception:
-    pass
